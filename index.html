@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>novc — 您的全能数字图书馆</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #a855f7;
+            --secondary: #06b6d4;
+            --bg: #09090b;
+            --card-bg: rgba(24, 24, 27, 0.8);
+            --text-main: #fafafa;
+            --text-dim: #a1a1aa;
+            --accent-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 2rem 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(168, 85, 247, 0.1), transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .hero-mockup {
+            margin-top: 5rem;
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+            mask-image: radial-gradient(circle, black, transparent 95%);
+        }
+
+        /* Features Section */
+        .section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            background: rgba(30, 30, 35, 0.9);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Special Section: Reader */
+        .reader-demo {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: linear-gradient(90deg, var(--card-bg), transparent);
+            padding: 4rem;
+            border-radius: 32px;
+            margin-top: 4rem;
+        }
+
+        .reader-text {
+            flex: 1;
+        }
+
+        .reader-img {
+            flex: 1;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Ecosystem */
+        .ecosystem {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .eco-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .eco-item img {
+            width: 80px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 10px 20px rgba(168, 85, 247, 0.2));
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .reader-demo {
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <img src="icon.png" alt="novc logo">
+            novc
+        </div>
+        <a href="#" class="cta-button" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">开始阅读</a>
+    </nav>
+
+    <header class="hero">
+        <h1 class="animate-fade">重塑您的阅读与聆听时刻</h1>
+        <p class="animate-fade" style="animation-delay: 0.2s;">novc 是一款专为 Apple 生态设计的全能媒体中心。无论图书、听书还是
+            RSS，都能在极致优雅的界面中完美呈现。</p>
+        <div class="animate-fade" style="animation-delay: 0.4s;">
+            <a href="#" class="cta-button">立即下载</a>
+        </div>
+        <img src="hero.png" alt="novc app mockup" class="hero-mockup animate-fade" style="animation-delay: 0.6s;">
+    </header>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>全能中心，无所不包</h2>
+            <p style="color: var(--text-dim)">一个 App，管理您的所有数字内容</p>
+        </div>
+        <div class="grid">
+            <div class="feature-card">
+                <div class="icon-box">📚</div>
+                <h3>极致阅读</h3>
+                <p>支持 EPUB、TXT 及 Legado (书源) 标准。内置仿真翻页与多种排版主题，让每一页都赏心悦目。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🎧</div>
+                <h3>有声世界</h3>
+                <p>完美支持本地听书与 WebDAV 服务器。自动匹配元数据，打造您专属的有声书库。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🌐</div>
+                <h3>即时追踪</h3>
+                <p>内置 RSS 订阅功能，在同一个 App 内追踪您最喜欢的博客与资讯。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(168, 85, 247, 0.02);">
+        <div class="reader-demo">
+            <div class="reader-text">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">为 Apple 生态而生</h2>
+                <div class="ecosystem">
+                    <div class="eco-item">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🚗</div>
+                        <h4>CarPlay</h4>
+                        <p>在旅途中通过车载系统安全收听有声书。</p>
+                    </div>
+                    <div class="eco-item">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⌚</div>
+                        <h4>Watch</h4>
+                        <p>时刻掌控进度，通过手腕快速控制播放。</p>
+                    </div>
+                    <div class="eco-item">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+                        <h4>小组件</h4>
+                        <p>在主屏幕追踪阅读目标与每日打卡进度。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="feature-card">
+                <div class="icon-box">🛡️</div>
+                <h3>隐私为先</h3>
+                <p>“私密空间”功能与本地优先架构，确保您的书架只属于您自己。无需账号，数据随 iCloud 安全同步。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🔥</div>
+                <h3>成长动力</h3>
+                <p>设置每日阅读目标，建立连胜纪录。novc 不仅是工具，更是您坚持阅读的良伴。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 novc App. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem; color: #444;">使用 SwiftData 与 SwiftUI 打造的卓越应用</p>
+    </footer>
+
+    <script>
+        // Simple scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card, .eco-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
